@@ -1,0 +1,34 @@
+{
+  "schema": "mfa-rereview/1",
+  "accounts": [
+    {
+      "id": "carol",
+      "window": {"start": 0, "end": 40, "limit": 5},
+      "initial_device": "tablet",
+      "required_factors": ["otp", "push"],
+      "devices": [
+        {"id": "tablet", "window": {"start": 0, "end": 30, "limit": 2}}
+      ]
+    }
+  ],
+  "events": [
+    {"id": 1, "t": 1, "type": "failure", "account": "carol", "device": "tablet", "challenge": "c-a"},
+    {"id": 2, "t": 2, "type": "failure", "account": "carol", "device": "tablet", "challenge": "c-b"},
+    {"id": 3, "t": 3, "type": "ticket", "account": "carol", "ticket": "T1", "flow": 7, "expires_t": 10, "factors": ["otp", "push"]},
+    {"id": 4, "t": 3, "type": "ticket", "account": "carol", "ticket": "T2", "flow": 8, "expires_t": 10, "factors": ["otp"]},
+    {"id": 5, "t": 5, "type": "challenge", "account": "carol", "device": "tablet", "challenge": "c1"},
+    {"id": 6, "t": 6, "type": "rescue", "account": "carol", "device": "tablet", "ticket": "T1", "factors": ["otp", "push"]},
+    {"id": 7, "t": 7, "type": "rescue", "account": "carol", "device": "tablet", "ticket": "T1", "factors": ["otp", "push"]},
+    {"id": 8, "t": 8, "type": "failure", "account": "carol", "device": "tablet", "challenge": "c-c"},
+    {"id": 9, "t": 9, "type": "failure", "account": "carol", "device": "tablet", "challenge": "c-d"},
+    {"id": 10, "t": 10, "type": "challenge", "account": "carol", "device": "tablet", "challenge": "c2"},
+    {"id": 11, "t": 11, "type": "ticket", "account": "carol", "ticket": "T3", "flow": 9, "expires_t": 20, "factors": ["otp", "push"]},
+    {"id": 12, "t": 12, "type": "rescue", "account": "carol", "device": "tablet", "ticket": "T3", "factors": ["otp", "push"]},
+    {"id": 13, "t": 12, "type": "rescue", "account": "carol", "device": "tablet", "ticket": "T3", "factors": ["otp", "push"]},
+    {"id": 14, "t": 13, "type": "ticket", "account": "carol", "ticket": "T4", "flow": 10, "expires_t": 25, "factors": ["otp", "push"]},
+    {"id": 15, "t": 14, "type": "revoke", "account": "carol", "ticket": "T4"},
+    {"id": 16, "t": 14, "type": "rescue", "account": "carol", "device": "tablet", "ticket": "T4", "factors": ["otp", "push"]},
+    {"id": 17, "t": 15, "type": "rescue", "account": "carol", "device": "tablet", "ticket": "T2", "factors": ["otp"]},
+    {"id": 18, "t": 16, "type": "challenge", "account": "carol", "device": "tablet", "challenge": "c3"}
+  ]
+}

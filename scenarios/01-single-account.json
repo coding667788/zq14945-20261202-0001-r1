@@ -1,0 +1,27 @@
+{
+  "schema": "mfa-rereview/1",
+  "accounts": [
+    {
+      "id": "alice",
+      "window": {"start": 0, "end": 10, "limit": 3},
+      "initial_device": "dev-a",
+      "required_factors": ["otp", "push"],
+      "devices": [
+        {"id": "dev-a", "window": {"start": 0, "end": 8, "limit": 2}}
+      ]
+    }
+  ],
+  "events": [
+    {"id": 1, "t": 0, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c1"},
+    {"id": 2, "t": 1, "type": "failure", "account": "alice", "device": "dev-a", "challenge": "c1"},
+    {"id": 3, "t": 2, "type": "failure", "account": "alice", "device": "dev-a", "challenge": "c2"},
+    {"id": 4, "t": 3, "type": "success", "account": "alice", "device": "dev-a", "challenge": "c2"},
+    {"id": 5, "t": 4, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c3"},
+    {"id": 6, "t": 5, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c4"},
+    {"id": 7, "t": 6, "type": "failure", "account": "alice", "device": "dev-a", "challenge": "c4"},
+    {"id": 8, "t": 7, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c5"},
+    {"id": 9, "t": 8, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c6"},
+    {"id": 10, "t": 9, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c7"},
+    {"id": 11, "t": 10, "type": "challenge", "account": "alice", "device": "dev-a", "challenge": "c8"}
+  ]
+}

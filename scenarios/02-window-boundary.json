@@ -1,0 +1,27 @@
+{
+  "schema": "mfa-rereview/1",
+  "accounts": [
+    {
+      "id": "bob",
+      "window": {"start": 10, "end": 20, "limit": 3},
+      "initial_device": "phone",
+      "required_factors": ["otp"],
+      "devices": [
+        {"id": "phone", "window": {"start": 10, "end": 16, "limit": 2}}
+      ]
+    }
+  ],
+  "events": [
+    {"id": 1, "t": 9, "type": "failure", "account": "bob", "device": "phone", "challenge": "before-start"},
+    {"id": 2, "t": 10, "type": "failure", "account": "bob", "device": "phone", "challenge": "c0"},
+    {"id": 3, "t": 14, "type": "challenge", "account": "bob", "device": "phone", "challenge": "c1"},
+    {"id": 4, "t": 15, "type": "failure", "account": "bob", "device": "phone", "challenge": "c2"},
+    {"id": 5, "t": 15, "type": "challenge", "account": "bob", "device": "phone", "challenge": "c3"},
+    {"id": 6, "t": 16, "type": "failure", "account": "bob", "device": "phone", "challenge": "at-device-end"},
+    {"id": 7, "t": 16, "type": "challenge", "account": "bob", "device": "phone", "challenge": "c4"},
+    {"id": 8, "t": 19, "type": "failure", "account": "bob", "device": "phone", "challenge": "c5"},
+    {"id": 9, "t": 19, "type": "challenge", "account": "bob", "device": "phone", "challenge": "c6"},
+    {"id": 10, "t": 20, "type": "failure", "account": "bob", "device": "phone", "challenge": "at-account-end"},
+    {"id": 11, "t": 20, "type": "challenge", "account": "bob", "device": "phone", "challenge": "c7"}
+  ]
+}

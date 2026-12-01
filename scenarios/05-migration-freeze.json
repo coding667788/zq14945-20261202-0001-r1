@@ -1,0 +1,33 @@
+{
+  "schema": "mfa-rereview/1",
+  "accounts": [
+    {
+      "id": "erin",
+      "window": {"start": 0, "end": 50, "limit": 3},
+      "initial_device": "old-phone",
+      "required_factors": ["otp"],
+      "devices": [
+        {"id": "old-phone", "window": {"start": 0, "end": 40, "limit": 2}},
+        {"id": "new-phone", "window": {"start": 0, "end": 40, "limit": 2}}
+      ]
+    }
+  ],
+  "events": [
+    {"id": 1, "t": 1, "type": "failure", "account": "erin", "device": "old-phone", "challenge": "a"},
+    {"id": 2, "t": 2, "type": "failure", "account": "erin", "device": "old-phone", "challenge": "b"},
+    {"id": 3, "t": 3, "type": "challenge", "account": "erin", "device": "old-phone", "challenge": "c1"},
+    {"id": 4, "t": 4, "type": "failure", "account": "erin", "device": "old-phone", "challenge": "c"},
+    {"id": 5, "t": 5, "type": "challenge", "account": "erin", "device": "old-phone", "challenge": "c2"},
+    {"id": 6, "t": 6, "type": "move", "account": "erin", "from": "old-phone", "to": "new-phone"},
+    {"id": 7, "t": 7, "type": "challenge", "account": "erin", "device": "new-phone", "challenge": "c3"},
+    {"id": 8, "t": 8, "type": "ticket", "account": "erin", "ticket": "TR", "flow": 20, "expires_t": 30, "factors": ["otp"]},
+    {"id": 9, "t": 9, "type": "rescue", "account": "erin", "device": "new-phone", "ticket": "TR", "factors": ["otp"]},
+    {"id": 10, "t": 10, "type": "failure", "account": "erin", "device": "new-phone", "challenge": "d"},
+    {"id": 11, "t": 11, "type": "failure", "account": "erin", "device": "new-phone", "challenge": "e"},
+    {"id": 12, "t": 12, "type": "challenge", "account": "erin", "device": "new-phone", "challenge": "c4"},
+    {"id": 13, "t": 13, "type": "move", "account": "erin", "from": "new-phone", "to": "old-phone"},
+    {"id": 14, "t": 14, "type": "challenge", "account": "erin", "device": "old-phone", "challenge": "c5"},
+    {"id": 15, "t": 15, "type": "unfreeze", "account": "erin", "by": "helpdesk:kim"},
+    {"id": 16, "t": 16, "type": "challenge", "account": "erin", "device": "old-phone", "challenge": "c6"}
+  ]
+}
